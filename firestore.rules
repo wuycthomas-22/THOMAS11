@@ -1,0 +1,34 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    function isAdmin() {
+      return request.auth != null && request.auth.token.email == 'wuycthomas@gmail.com';
+    }
+
+    match /siteProfile/{document} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /projects/{projectId} {
+      allow read: if true;
+      allow write: if isAdmin();
+      
+      match /projectImages/{imageId} {
+        allow read: if true;
+        allow write: if isAdmin();
+      }
+    }
+
+    match /timeline/{document} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /skills/{document} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "吳宥辰的學習歷程網站",
+  "description": "台南二中 吳宥辰的個人學習歷程檔案與作品集網站，具備作品展示、學習時間軸、技能清單與管理後台功能。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
